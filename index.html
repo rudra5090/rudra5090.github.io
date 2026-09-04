@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Rudranarayan Debata — Developer &amp; ML Enthusiast</title>
+<meta name="description" content="Rudranarayan Debata — Computer Science student and developer building intelligent software across machine learning, computer vision (YOLO11), and cloud. Projects, experiments, and problem solving.">
+<meta name="author" content="Rudranarayan Debata">
+<meta name="keywords" content="Rudranarayan Debata, developer portfolio, machine learning, computer vision, YOLO11, Python, Java, data structures, algorithms, cloud, C. V. Raman Global University">
+<meta name="theme-color" content="#131210" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#F4EFE6" media="(prefers-color-scheme: light)">
+<link rel="canonical" href="https://rudra5090.github.io/">
+
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Rudranarayan Debata">
+<meta property="og:title" content="Rudranarayan Debata — Developer &amp; ML Enthusiast">
+<meta property="og:description" content="Computer Science student and developer building intelligent software in machine learning, computer vision, and cloud.">
+<meta property="og:url" content="https://rudra5090.github.io/">
+<meta property="og:image" content="https://rudra5090.github.io/assets/rudra-headshot.jpg">
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Rudranarayan Debata — Developer &amp; ML Enthusiast">
+<meta name="twitter:description" content="Computer Science student and developer building intelligent software in ML, computer vision, and cloud.">
+<meta name="twitter:image" content="https://rudra5090.github.io/assets/rudra-headshot.jpg">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%23131210'/%3E%3Ctext x='50' y='71' font-family='monospace' font-size='62' font-weight='700' fill='%23E8A24A' text-anchor='middle'%3ER%3C/text%3E%3C/svg%3E">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+
+<!-- Set theme before paint (no flash), and flag JS for progressive enhancement -->
+<script>
+  (function () {
+    try {
+      var t = localStorage.getItem("rudra-theme");
+      if (!t) t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      document.documentElement.setAttribute("data-theme", t);
+    } catch (e) { document.documentElement.setAttribute("data-theme", "light"); }
+    document.documentElement.classList.add("js");
+  })();
+</script>
+
+<!-- Structured data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Rudranarayan Debata",
+  "givenName": "Rudranarayan",
+  "familyName": "Debata",
+  "jobTitle": "Computer Science Student & Developer",
+  "email": "mailto:rudranarayandebata52@gmail.com",
+  "telephone": "+91-70086-97839",
+  "url": "https://rudra5090.github.io/",
+  "image": "https://rudra5090.github.io/assets/rudra-headshot.jpg",
+  "address": { "@type": "PostalAddress", "addressLocality": "Bhubaneswar", "addressRegion": "Odisha", "addressCountry": "IN" },
+  "alumniOf": [
+    { "@type": "CollegeOrUniversity", "name": "C. V. Raman Global University, Bhubaneswar" },
+    { "@type": "EducationalOrganization", "name": "DRIEMS University" }
+  ],
+  "knowsAbout": ["Machine Learning", "Computer Vision", "YOLO11", "Python", "Java", "Data Structures and Algorithms", "Cloud Computing", "Software Development"],
+  "sameAs": ["https://github.com/rudra5090", "https://www.linkedin.com/in/rudranarayan-debata-56aa742b2/"]
+}
+</script>
+</head>
+
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="bg-grid" aria-hidden="true"></div>
+<div class="bg-noise" aria-hidden="true"></div>
+
+<!-- Loader -->
+<div class="loader" id="loader" aria-hidden="true">
+  <div class="loader__box">
+    <div class="loader__title mono">INITIALIZING RUDRA.OS…</div>
+    <div class="loader__line"><span>loading modules</span><span class="ok">ok</span></div>
+    <div class="loader__line"><span>mounting projects</span><span class="ok">ok</span></div>
+    <div class="loader__line"><span>compiling skills</span><span class="ok">ok</span></div>
+    <div class="loader__line"><span>connecting github</span><span class="ok">ok</span></div>
+    <div class="loader__line"><span>starting interface</span><span class="ok">ok</span></div>
+    <div class="loader__bar"><span></span></div>
+  </div>
+</div>
+
+<!-- Nav -->
+<header class="nav" id="nav">
+  <div class="nav__inner">
+    <a class="brand" href="#top" aria-label="Rudra — home"><span class="dot" aria-hidden="true"></span>RUDRA</a>
+    <nav class="nav__links" aria-label="Primary">
+      <a href="#work">Work</a>
+      <a href="#about">About</a>
+      <a href="#lab">Lab</a>
+      <a href="#skills">Skills</a>
+      <a href="#journey">Journey</a>
+      <a href="#github">GitHub</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="nav__right">
+      <a class="btn btn--ghost nav__resume js-resume" href="resume.pdf" target="_blank" rel="noopener">Résumé</a>
+      <button class="icon-btn theme-toggle" type="button" aria-label="Toggle light and dark theme">
+        <svg class="sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg class="moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/></svg>
+      </button>
+      <button class="icon-btn nav__burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobileNav">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- Mobile nav -->
+<div class="mobile-nav" id="mobileNav">
+  <a href="#work"><span>Work</span><span class="n mono">01</span></a>
+  <a href="#about"><span>About</span><span class="n mono">02</span></a>
+  <a href="#lab"><span>Lab</span><span class="n mono">03</span></a>
+  <a href="#skills"><span>Skills</span><span class="n mono">04</span></a>
+  <a href="#journey"><span>Journey</span><span class="n mono">05</span></a>
+  <a href="#github"><span>GitHub</span><span class="n mono">06</span></a>
+  <a href="#contact"><span>Contact</span><span class="n mono">07</span></a>
+  <div class="mobile-nav__foot">
+    <a class="icon-btn js-github" href="https://github.com/rudra5090" target="_blank" rel="noopener" aria-label="GitHub">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2A10 10 0 0 0 8.8 21.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 3 .9.1-.7.4-1.1.6-1.4-2.2-.300000000000004-4.6-1.1-4.6-5a3.9 3.9 0 0 1 1-2.7 3.6 3.6 0 0 1 .1-2.7s.8-.3 2.7 1a9.4 9.4 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1a3.6 3.6 0 0 1 .1 2.7 3.9 3.9 0 0 1 1 2.7c0 3.9-2.4 4.7-4.6 5 .4.3.7.9.7 1.8v2.6c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/></svg>
+    </a>
+    <a class="icon-btn js-linkedin" href="https://www.linkedin.com/in/rudranarayan-debata-56aa742b2/" target="_blank" rel="noopener" aria-label="LinkedIn">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7 10v7M7 7v.01M11 17v-4a2 2 0 0 1 4 0v4M11 17v-7"/></svg>
+    </a>
+    <a class="icon-btn" href="mailto:rudranarayandebata52@gmail.com" aria-label="Email">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+    </a>
+  </div>
+</div>
+
+<main id="main">
+
+  <!-- Hero -->
+  <section class="hero" id="top">
+    <canvas id="hero-canvas" aria-hidden="true"></canvas>
+    <div class="wrap hero__grid">
+      <div class="hero__text">
+        <span class="hero__status"><span class="live" aria-hidden="true"></span>Currently building &amp; learning</span>
+        <h1 class="hero__name">Rudranarayan<br>Debata</h1>
+        <p class="hero__headline">I build <b>intelligent</b> software.</p>
+        <p class="hero__sub">Computer Science student turning ideas into working systems — across machine learning, computer vision, and cloud — while sharpening the fundamentals every day.</p>
+        <div class="hero__cta">
+          <a class="btn" href="#work" data-magnetic>View my work
+            <svg class="ico btn-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <a class="btn btn--ghost js-resume" href="resume.pdf" download data-magnetic>Download résumé</a>
+        </div>
+        <div class="hero__socials">
+          <a class="icon-btn js-github" href="https://github.com/rudra5090" target="_blank" rel="noopener" aria-label="GitHub">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2A10 10 0 0 0 8.8 21.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 3 .9.1-.7.4-1.1.6-1.4-2.2-.3-4.6-1.1-4.6-5a3.9 3.9 0 0 1 1-2.7 3.6 3.6 0 0 1 .1-2.7s.8-.3 2.7 1a9.4 9.4 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1a3.6 3.6 0 0 1 .1 2.7 3.9 3.9 0 0 1 1 2.7c0 3.9-2.4 4.7-4.6 5 .4.3.7.9.7 1.8v2.6c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/></svg>
+          </a>
+          <a class="icon-btn js-linkedin" href="https://www.linkedin.com/in/rudranarayan-debata-56aa742b2/" target="_blank" rel="noopener" aria-label="LinkedIn">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7 10v7M7 7v.01M11 17v-4a2 2 0 0 1 4 0v4M11 17v-7"/></svg>
+          </a>
+          <a class="icon-btn" href="mailto:rudranarayandebata52@gmail.com" aria-label="Email">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+          </a>
+        </div>
+      </div>
+      <div class="hero__aside">
+        <div class="portrait">
+          <img src="assets/rudra-portrait.jpg" alt="Rudranarayan Debata" width="899" height="1599" style="object-position:center 14%" fetchpriority="high">
+          <span class="portrait__tag mono">Bhubaneswar, India</span>
+        </div>
+      </div>
+    </div>
+    <div class="hero__scroll" aria-hidden="true"><span>scroll</span><span class="bar"></span></div>
+  </section>
+
+  <!-- About -->
+  <section class="section" id="about" aria-labelledby="about-title">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div>
+          <span class="sec-tag mono">~/about</span>
+          <h2 class="sec-title" id="about-title">Who is Rudra?</h2>
+        </div>
+        <p>A student who likes building real things — and understanding exactly why they work.</p>
+      </div>
+
+      <div class="about-grid reveal">
+        <div class="hero__aside">
+          <div class="portrait portrait--color">
+            <img src="assets/rudra-headshot.jpg" alt="Portrait of Rudranarayan Debata" width="650" height="846" loading="lazy">
+            <span class="portrait__tag mono">Rudranarayan Debata</span>
+          </div>
+        </div>
+        <div class="about-lede">
+          <p class="lede">I'm a Computer Science student with a strong foundation in core programming and a genuine curiosity for how modern systems work — from a neural network's predictions to the algorithm behind a fast solution.</p>
+          <p class="muted">I learn by building: shipping projects in machine learning and computer vision, comparing models, reading the metrics honestly, and improving from there. Alongside that, I practise data structures and algorithms to keep the fundamentals sharp.</p>
+          <div class="about-signals">
+            <span>Python</span><span>Java</span><span>Machine Learning</span><span>Computer Vision</span><span>Cloud</span><span>DSA</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="ideas reveal" id="ideas"></div>
+    </div>
+  </section>
+
+  <!-- Developer DNA -->
+  <section class="section section--tight" aria-labelledby="dna-title">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div>
+          <span class="sec-tag mono">~/dna</span>
+          <h2 class="sec-title" id="dna-title">Developer DNA</h2>
+        </div>
+        <p>The building blocks I reach for — tap one to see where it shows up in my work.</p>
+      </div>
+      <div class="dna reveal">
+        <div class="dna__nodes" id="dnaNodes"></div>
+        <div class="dna__panel" id="dnaPanel"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Work -->
+  <section class="section" id="work" aria-labelledby="work-title">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div>
+          <span class="sec-tag mono">~/work</span>
+          <h2 class="sec-title" id="work-title">Featured Work</h2>
+        </div>
+        <p>Real projects, honest metrics. Each preview is generated in code, not stock art.</p>
+      </div>
+      <div class="filters reveal" id="filters" role="tablist" aria-label="Filter projects"></div>
+      <div class="projects reveal" id="projects"></div>
+    </div>
+  </section>
+
+  <!-- How I solve problems -->
+  <section class="section section--tight" aria-labelledby="think-title">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div>
+          <span class="sec-tag mono">~/think</span>
+          <h2 class="sec-title" id="think-title">How I Solve Problems</h2>
+        </div>
+        <p>Correctness first, then complexity, then speed — the same loop every time.</p>
+      </div>
+      <div class="flow reveal" id="thinkFlow"></div>
+      <div class="think-grid reveal" style="margin-top:2.5rem">
+        <div>
+          <h3 style="font-size:var(--step-2)">Correct, then fast.</h3>
+          <p class="muted" style="margin-top:.7rem">I start by making sure I actually understand the problem and can solve it at all — even the brute-force way. Then I look at the time and space complexity, find the bottleneck, and reach for a better data structure or approach. Only once it's right do I optimise. Here's that idea on a problem I solved recently — <span class="mono" style="color:var(--accent)">Container With Most Water</span> — going from checking every pair to a single linear pass.</p>
+        </div>
+        <div class="codeblock" aria-label="Python code: two-pointer solution">
+          <div class="codeblock__bar"><i class="dot-r"></i><i class="dot-y"></i><i class="dot-g"></i><span class="fn mono">max_area.py</span></div>
+<pre><span class="cm"># two-pointer — O(n) time, O(1) space</span>
+<span class="kw">def</span> <span class="fnname">max_area</span>(height):
+    left, right = <span class="st">0</span>, len(height) - <span class="st">1</span>
+    best = <span class="st">0</span>
+    <span class="kw">while</span> left &lt; right:
+        h = min(height[left], height[right])
+        best = max(best, h * (right - left))
+        <span class="kw">if</span> height[left] &lt; height[right]:
+            left += <span class="st">1</span>
+        <span class="kw">else</span>:
+            right -= <span class="st">1</span>
+    <span class="kw">return</span> best</pre>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Things that didn't work -->
+  <section class="section section--tight" aria-labelledby="fail-title">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div>
+          <span class="sec-tag mono">~/failures</span>
+          <h2 class="sec-title" id="fail-title">Things That Didn't Work</h2>
+        </div>
+        <p>The debugging that never makes the highlight reel — and what each one taught me.</p>
+      </div>
+      <div class="fails reveal" id="fails"></div>
+    </div>
+  </section>
+
+  <!-- Rudra Lab -->
+  <section class="section" id="lab" aria-labelledby="lab-title">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div>
+          <span class="sec-tag mono">~/lab</span>
+          <h2 class="sec-title" id="lab-title">Rudra Lab</h2>
+        </div>
+        <p>Experiments in progress — some finished, some still cooking.</p>
+      </div>
+      <div class="lab reveal" id="labTrack"></div>
+    </div>
+  </section>
+
+  <!-- Now: building / learning -->
+  <section class="section section--tight" aria-labelledby="now-title">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div>
+          <span class="sec-tag mono">~/now</span>
+          <h2 class="sec-title" id="now-title">Currently Building &amp; Learning</h2>
+        </div>
+        <p>An honest snapshot of what has my attention right now.</p>
+      </div>
+      <div class="now reveal">
+        <div class="panel">
+          <h3><span class="live" aria-hidden="true"></span>Building</h3>
+          <div id="building"></div>
+        </div>
+        <div class="panel">
+          <h3><span class="live" aria-hidden="true"></span>Learning</h3>
+          <div class="learn" id="learning"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tech stack -->
+  <section class="section" id="skills" aria-labelledby="skills-title">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div>
+          <span class="sec-tag mono">~/skills</span>
+          <h2 class="sec-title" id="skills-title">Tech Stack</h2>
+        </div>
+        <p>Tools I've worked with across languages, ML, and the everyday workflow. A number on a skill means it's backed by that many real projects.</p>
+      </div>
+      <div class="stack reveal" id="stack"></div>
+
+      <div class="pf-head reveal">
+        <h3 class="pf-head__t">Proven by projects</h3>
+        <p class="pf-head__d">A list of tools proves nothing on its own. Here's the work each skill actually came out of.</p>
+      </div>
+      <div class="pf-grid reveal" id="skillProof"></div>
+    </div>
+  </section>
+
+  <!-- GitHub -->
+  <section class="section section--tight" id="github" aria-labelledby="gh-title">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div>
+          <span class="sec-tag mono">~/github</span>
+          <h2 class="sec-title" id="gh-title">GitHub Activity</h2>
+        </div>
+        <p>Live from the GitHub API — public repositories, updated as I push.</p>
+      </div>
+      <div class="gh reveal">
+        <div class="gh__stats" id="ghStats"></div>
+        <div class="gh__repos" id="ghRepos"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Problem solving / LeetCode -->
+  <section class="section section--tight" aria-labelledby="dsa-title">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div>
+          <span class="sec-tag mono">~/dsa</span>
+          <h2 class="sec-title" id="dsa-title">Problem Solving</h2>
+        </div>
+        <p>Consistent DSA practice. Counts are being added — recent problems are real.</p>
+      </div>
+      <div class="lc reveal">
+        <div>
+          <div class="lc__stats" id="lcStats"></div>
+          <div class="lc__topics" id="lcTopics"></div>
+        </div>
+        <div>
+          <h3 class="mono" style="font-size:var(--step--1);color:var(--text-dim);margin-bottom:1rem">RECENTLY SOLVED</h3>
+          <div class="lc__recent" id="lcRecent"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Journey -->
+  <section class="section" id="journey" aria-labelledby="journey-title">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div>
+          <span class="sec-tag mono">~/journey</span>
+          <h2 class="sec-title" id="journey-title">The Journey</h2>
+        </div>
+        <p>From first curiosity to now — the short version.</p>
+      </div>
+      <div class="journey reveal" id="journeyTrack"></div>
+    </div>
+  </section>
+
+  <!-- Experience & education -->
+  <section class="section section--tight" id="experience" aria-labelledby="exp-title">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div>
+          <span class="sec-tag mono">~/experience</span>
+          <h2 class="sec-title" id="exp-title">Experience &amp; Education</h2>
+        </div>
+        <p>Where I've interned, contributed, and studied.</p>
+      </div>
+      <div class="two-col reveal">
+        <div>
+          <h3 class="mono" style="font-size:var(--step--1);color:var(--accent);margin-bottom:1.2rem">EXPERIENCE</h3>
+          <div id="experienceList"></div>
+        </div>
+        <div>
+          <h3 class="mono" style="font-size:var(--step--1);color:var(--accent);margin-bottom:1.2rem">EDUCATION</h3>
+          <div id="education"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Certifications & achievements -->
+  <section class="section section--tight" aria-labelledby="certs-title">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div>
+          <span class="sec-tag mono">~/certs</span>
+          <h2 class="sec-title" id="certs-title">Certifications &amp; Achievements</h2>
+        </div>
+        <p>Credentials and milestones — the verified kind only.</p>
+      </div>
+      <div class="cards3 reveal" id="certs" style="margin-bottom:1.2rem"></div>
+      <div class="cards3 reveal" id="achievements"></div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section class="section" id="contact" aria-labelledby="contact-title">
+    <div class="wrap contact">
+      <div class="reveal">
+        <span class="sec-tag mono">~/contact</span>
+        <h2 class="contact__title" id="contact-title">Let's build<br>something.</h2>
+        <p class="lede" style="margin-top:1rem">Open to internships, collaborations, and interesting problems. The fastest way to reach me is below.</p>
+        <div class="contact__links" id="contactLinks"></div>
+      </div>
+      <div class="reveal">
+        <form class="form" id="contactForm" novalidate>
+          <div class="field">
+            <label for="f-name">Name</label>
+            <input id="f-name" name="name" type="text" autocomplete="name" required>
+            <span class="err" id="err-name" role="alert"></span>
+          </div>
+          <div class="field">
+            <label for="f-email">Email</label>
+            <input id="f-email" name="email" type="email" autocomplete="email" required>
+            <span class="err" id="err-email" role="alert"></span>
+          </div>
+          <div class="field">
+            <label for="f-subject">Subject</label>
+            <input id="f-subject" name="subject" type="text" required>
+            <span class="err" id="err-subject" role="alert"></span>
+          </div>
+          <div class="field">
+            <label for="f-message">Message</label>
+            <textarea id="f-message" name="message" required></textarea>
+            <span class="err" id="err-message" role="alert"></span>
+          </div>
+          <button class="btn" type="submit" data-magnetic>Send message
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+          </button>
+          <p class="form__status" id="formStatus" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__grid">
+      <div>
+        <div class="footer__brand">RUDRA</div>
+        <p class="footer__tag">Build. Solve. Learn. Improve. — a living engineering portfolio by Rudranarayan Debata.</p>
+      </div>
+      <nav class="footer__links" aria-label="Footer">
+        <a href="#work">Work</a>
+        <a href="#about">About</a>
+        <a href="#lab">Lab</a>
+        <a href="#skills">Skills</a>
+        <a href="#github">GitHub</a>
+        <a href="#contact">Contact</a>
+        <a class="js-resume" href="resume.pdf" target="_blank" rel="noopener">Résumé</a>
+        <button type="button" data-os-open style="color:var(--accent)">Launch RUDRA.OS</button>
+      </nav>
+    </div>
+    <div class="footer__foot">
+      <span>© <span class="js-year">2026</span> Rudranarayan Debata</span>
+      <span class="js-location">Bhubaneswar, Odisha, India</span>
+      <a class="to-top" href="#top" id="toTop">Back to top
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+      </a>
+    </div>
+  </div>
+</footer>
+
+<!-- Terminal -->
+<button class="term-fab" id="termFab" type="button" aria-label="Open interactive terminal"><span class="mono">›_ terminal</span></button>
+<section class="terminal" id="terminal" aria-label="Interactive terminal">
+  <div class="terminal__bar">
+    <i class="dot-r"></i><i class="dot-y"></i><i class="dot-g"></i>
+    <span class="t mono">rudra@portfolio — bash</span>
+    <button class="x" id="termClose" type="button" aria-label="Close terminal">✕</button>
+  </div>
+  <div class="terminal__body" id="termBody" aria-live="polite"></div>
+  <div class="terminal__input-row">
+    <span class="ps">rudra@portfolio:~$</span>
+    <input class="terminal__input" id="termInput" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Terminal command input" placeholder="type 'help'">
+  </div>
+</section>
+
+<!-- RUDRA.OS -->
+<div class="os-overlay" id="osOverlay" aria-hidden="true">
+  <div class="os-bar">
+    <span class="brand mono">RUDRA.OS</span>
+    <span class="mono dim">v1.0</span>
+    <span class="clock mono" id="osClock">--:--</span>
+    <button class="close mono" type="button" data-os-close aria-label="Exit RUDRA.OS">exit ✕</button>
+  </div>
+  <div class="os-desktop" id="osDesktop"></div>
+  <div class="os-window" id="osWindow"></div>
+  <div class="os-hint mono">tap an icon to open — press Esc to exit</div>
+</div>
+
+<noscript>
+  <div class="wrap" style="padding:7rem 0 3rem">
+    <h1>Rudranarayan Debata</h1>
+    <p class="lede">Computer Science student &amp; developer — machine learning, computer vision, and cloud.</p>
+    <p style="margin-top:1rem">This portfolio is interactive with JavaScript enabled. In the meantime:</p>
+    <ul style="margin-top:1rem;line-height:2">
+      <li>GitHub — <a href="https://github.com/rudra5090">github.com/rudra5090</a></li>
+      <li>LinkedIn — <a href="https://www.linkedin.com/in/rudranarayan-debata-56aa742b2/">rudranarayan-debata</a></li>
+      <li>Email — <a href="mailto:rudranarayandebata52@gmail.com">rudranarayandebata52@gmail.com</a></li>
+      <li>Résumé — <a href="resume.pdf">resume.pdf</a></li>
+    </ul>
+  </div>
+</noscript>
+
+<script src="data.js"></script>
+<script src="main.js"></script>
+</body>
+</html>

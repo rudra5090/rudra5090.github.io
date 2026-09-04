@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI-Based Worker Safety Monitoring (YOLO11) — Rudranarayan Debata</title>
+<meta name="description" content="Case study: a YOLO11 computer-vision system for worker-safety monitoring — detecting safety-helmet usage. Precision 89.7%, Recall 87.4%, mAP@50 92.2%.">
+<meta name="author" content="Rudranarayan Debata">
+<meta name="theme-color" content="#131210" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#F4EFE6" media="(prefers-color-scheme: light)">
+<link rel="canonical" href="https://rudra5090.github.io/case-yolo.html">
+
+<meta property="og:type" content="article">
+<meta property="og:title" content="AI-Based Worker Safety Monitoring (YOLO11) — Case Study">
+<meta property="og:description" content="A computer-vision system detecting safety-helmet usage. mAP@50 92.2%. Python · YOLO11 · OpenCV · PyTorch.">
+<meta property="og:url" content="https://rudra5090.github.io/case-yolo.html">
+<meta property="og:image" content="https://rudra5090.github.io/assets/rudra-headshot.jpg">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%23131210'/%3E%3Ctext x='50' y='71' font-family='monospace' font-size='62' font-weight='700' fill='%23E8A24A' text-anchor='middle'%3ER%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+
+<script>
+  (function () {
+    try {
+      var t = localStorage.getItem("rudra-theme");
+      if (!t) t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      document.documentElement.setAttribute("data-theme", t);
+    } catch (e) { document.documentElement.setAttribute("data-theme", "light"); }
+    document.documentElement.classList.add("js");
+  })();
+</script>
+
+<style>
+  /* ---- Case-study architecture diagram (scoped) ---- */
+  .arch{ margin:2.5rem 0; }
+  .arch__flow{ display:flex; align-items:stretch; gap:0; flex-wrap:wrap; }
+  .arch__node{
+    flex:1 1 8.5rem; min-width:8.5rem; background:var(--surface);
+    border:1px solid var(--border); border-radius:var(--r);
+    padding:1.1rem .9rem; text-align:center; position:relative;
+  }
+  .arch__node .ic{ display:block; margin:0 auto .6rem; color:var(--accent); }
+  .arch__node .t{ font-family:var(--font-display); font-weight:600; font-size:var(--step--1); line-height:1.2; }
+  .arch__node .s{ font-family:var(--font-mono); font-size:var(--step--2); color:var(--text-dim); margin-top:.35rem; display:block; }
+  .arch__arrow{ display:flex; align-items:center; justify-content:center; color:var(--accent-2); padding:0 .35rem; flex:0 0 auto; }
+  .arch__arrow svg{ width:22px; height:22px; }
+  .arch__cap{ font-family:var(--font-mono); font-size:var(--step--2); color:var(--text-dim); text-align:center; margin-top:1rem; }
+  @media (max-width:760px){
+    .arch__flow{ flex-direction:column; }
+    .arch__node{ flex:1 1 auto; }
+    .arch__arrow{ transform:rotate(90deg); padding:.35rem 0; }
+  }
+  .kpi-note{ font-family:var(--font-mono); font-size:var(--step--2); color:var(--text-dim); margin-top:.6rem; text-align:center; }
+  .stackrow{ display:flex; flex-wrap:wrap; gap:.5rem; margin-top:1rem; }
+  .stackrow span{ font-family:var(--font-mono); font-size:var(--step--2); color:var(--text-soft); background:var(--bg-2); border:1px solid var(--border); border-radius:100px; padding:.3rem .8rem; }
+  .csnav{ position:sticky; top:0; z-index:40; background:color-mix(in srgb, var(--bg) 86%, transparent); backdrop-filter:blur(10px); border-bottom:1px solid var(--border); }
+  .csnav__in{ display:flex; align-items:center; justify-content:space-between; padding:.9rem 0; }
+  .csnav .brand{ font-family:var(--font-display); font-weight:700; letter-spacing:.02em; display:inline-flex; align-items:center; gap:.5rem; }
+  .csnav .brand .dot{ width:.5rem; height:.5rem; border-radius:50%; background:var(--accent); }
+</style>
+</head>
+
+<body>
+<div class="bg-grid" aria-hidden="true"></div>
+<div class="bg-noise" aria-hidden="true"></div>
+
+<header class="csnav">
+  <div class="wrap csnav__in">
+    <a class="brand" href="index.html"><span class="dot" aria-hidden="true"></span>RUDRA</a>
+    <div style="display:flex;align-items:center;gap:1rem">
+      <a class="cs-back" href="index.html#work">All work</a>
+      <button class="icon-btn theme-toggle" type="button" aria-label="Toggle theme">
+        <svg class="sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg class="moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main>
+<article class="wrap cs-hero" style="padding-bottom:2rem">
+  <a class="cs-back" href="index.html#work">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>
+    Back to work
+  </a>
+  <p class="mono" style="color:var(--accent);margin-top:1.2rem;font-size:var(--step--1)">01 — Computer Vision · Deep Learning</p>
+  <h1 class="cs-title">AI-Based Worker Safety Monitoring</h1>
+  <p class="lede" style="max-width:60ch">A computer-vision system built on YOLO11 that detects safety-helmet usage from images and video, to support automated PPE-compliance monitoring on industrial sites.</p>
+
+  <div class="cs-meta">
+    <span>Role<b>Solo — end to end</b></span>
+    <span>Year<b>2025</b></span>
+    <span>Domain<b>Computer Vision</b></span>
+    <span>Type<b>ML project</b></span>
+  </div>
+
+  <div class="stackrow">
+    <span>Python</span><span>YOLO11</span><span>Ultralytics</span><span>PyTorch</span><span>OpenCV</span>
+  </div>
+
+  <!-- Headline metrics -->
+  <div class="cs-metrics">
+    <div class="cs-metric"><div class="num">89.7%</div><div class="lbl">Precision</div></div>
+    <div class="cs-metric"><div class="num">87.4%</div><div class="lbl">Recall</div></div>
+    <div class="cs-metric"><div class="num">92.2%</div><div class="lbl">mAP@50</div></div>
+    <div class="cs-metric"><div class="num">72.2%</div><div class="lbl">mAP@50-95</div></div>
+  </div>
+  <p class="kpi-note">Metrics reported on the validation set. mAP@50-95 averages precision across IoU thresholds from 0.50 to 0.95.</p>
+
+  <!-- Architecture -->
+  <div class="arch" aria-label="System architecture pipeline">
+    <h2 class="cs-block__t" style="margin-bottom:1rem">System architecture</h2>
+    <div class="arch__flow">
+      <div class="arch__node">
+        <svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg>
+        <span class="t">Dataset</span><span class="s">images + labels</span>
+      </div>
+      <div class="arch__arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+      <div class="arch__node">
+        <svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+        <span class="t">Preprocessing</span><span class="s">resize · augment</span>
+      </div>
+      <div class="arch__arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+      <div class="arch__node">
+        <svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M9 9h6v6H9zM4 9h2M4 15h2M18 9h2M18 15h2M9 4v2M15 4v2M9 18v2M15 18v2"/></svg>
+        <span class="t">YOLO11</span><span class="s">CNN detector</span>
+      </div>
+      <div class="arch__arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+      <div class="arch__node">
+        <svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h6v6H3zM4 20h4M6 20v-4"/><rect x="13" y="8" width="8" height="6" rx="1"/></svg>
+        <span class="t">Detection</span><span class="s">boxes + class</span>
+      </div>
+      <div class="arch__arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+      <div class="arch__node">
+        <svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4v5c0 4.4-3 7.6-8 9-5-1.4-8-4.6-8-9V7z"/><path d="M9 12l2 2 4-4"/></svg>
+        <span class="t">Safety analysis</span><span class="s">helmet? yes/no</span>
+      </div>
+      <div class="arch__arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+      <div class="arch__node">
+        <svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v12H4z"/><path d="M8 21h8M12 17v4"/></svg>
+        <span class="t">Output</span><span class="s">annotated feed</span>
+      </div>
+    </div>
+    <p class="arch__cap">DATASET → PREPROCESSING → YOLO11 → OBJECT DETECTION → SAFETY ANALYSIS → OUTPUT</p>
+  </div>
+</article>
+
+<section class="wrap" style="padding-bottom:5rem">
+
+  <div class="cs-block">
+    <div class="cs-block__n">01</div>
+    <div>
+      <h2 class="cs-block__t">Overview</h2>
+      <div class="cs-block__body">
+        <p>Industrial and construction environments require workers to wear personal protective equipment (PPE) — a safety helmet being one of the most important. This project explores whether a modern object-detection model can watch a camera feed and flag, in real time, whether people in frame are wearing helmets.</p>
+        <p>I built the full pipeline end to end: preparing the dataset, training a YOLO11 detector, evaluating it honestly on held-out data, and rendering the predictions back onto the image so the result is easy to verify by eye.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="cs-block">
+    <div class="cs-block__n">02</div>
+    <div>
+      <h2 class="cs-block__t">The problem</h2>
+      <div class="cs-block__body">
+        <p>Manual PPE monitoring doesn't scale. A supervisor can't watch every worker on every camera at once, attention drifts, and near-misses are only noticed after the fact. The cost of a missed helmet violation is high, so the checking needs to be constant and consistent.</p>
+        <p>The goal was a system that never blinks: given a frame, detect each person and decide whether a helmet is present — accurately enough to be useful, and fast enough to run on a live feed.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="cs-block">
+    <div class="cs-block__n">03</div>
+    <div>
+      <h2 class="cs-block__t">Objective</h2>
+      <div class="cs-block__body">
+        <p>Concretely, I set out to:</p>
+        <ul>
+          <li>Train a detector that localises helmets (and the absence of them) with high precision <em>and</em> recall — false negatives are the dangerous ones here.</li>
+          <li>Reach a strong mAP@50 as the primary quality gate, while tracking the stricter mAP@50-95.</li>
+          <li>Keep the inference path simple enough to run over images and video with OpenCV.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="cs-block">
+    <div class="cs-block__n">04</div>
+    <div>
+      <h2 class="cs-block__t">Dataset</h2>
+      <div class="cs-block__body">
+        <p>The model was trained on a labelled safety-helmet detection dataset, with bounding-box annotations in YOLO format. Each image is paired with a text file listing the class and normalised box coordinates for every object.</p>
+        <p>The data was split into training and validation sets so that all reported metrics come from images the model never saw during training. <em>[ADD dataset source/name, image count, and class list — e.g. "helmet" / "no-helmet" / "head".]</em></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="cs-block">
+    <div class="cs-block__n">05</div>
+    <div>
+      <h2 class="cs-block__t">Preprocessing &amp; augmentation</h2>
+      <div class="cs-block__body">
+        <p>Images were resized to a fixed input resolution and normalised before training. To help the model generalise beyond the exact photos in the dataset, I relied on data augmentation — the kind of transforms that simulate real-world variation in how a worker might appear on camera:</p>
+        <ul>
+          <li>Geometric transforms — flips, scaling, and translation so position and size don't over-fit.</li>
+          <li>Photometric jitter — brightness and colour shifts to mimic different lighting on site.</li>
+          <li>Mosaic-style composition, which the Ultralytics pipeline applies to expose the model to varied contexts per step.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="cs-block">
+    <div class="cs-block__n">06</div>
+    <div>
+      <h2 class="cs-block__t">Model — why YOLO11</h2>
+      <div class="cs-block__body">
+        <p>YOLO ("You Only Look Once") is a single-stage detector: it predicts bounding boxes and class probabilities in one forward pass, which is what makes it fast enough for live video. YOLO11 is a recent iteration in the family, and the Ultralytics implementation makes training and evaluation approachable without giving up control over the important knobs.</p>
+        <p>The network takes an image, runs it through a convolutional backbone that extracts features at multiple scales, and a detection head turns those features into boxes with class scores. Overlapping predictions are cleaned up with non-max suppression so each object is reported once.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="cs-block">
+    <div class="cs-block__n">07</div>
+    <div>
+      <h2 class="cs-block__t">Training setup</h2>
+      <div class="cs-block__body">
+        <p>Training was run with the Ultralytics framework on top of PyTorch. The loss combines localisation (how well boxes fit), objectness (is there an object here), and classification (which class) — optimised together over many epochs while validation metrics were tracked to catch over-fitting.</p>
+        <p><em>[ADD your exact config: model size (e.g. yolo11n / yolo11s), epochs, batch size, image size, optimizer, and hardware — e.g. "trained for N epochs at 640×640 on a T4 GPU".]</em></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="cs-block">
+    <div class="cs-block__n">08</div>
+    <div>
+      <h2 class="cs-block__t">Evaluation &amp; results</h2>
+      <div class="cs-block__body">
+        <p>On the validation set the model reached <b>92.2% mAP@50</b>, with <b>89.7% precision</b> and <b>87.4% recall</b>, and <b>72.2% mAP@50-95</b> under the stricter averaged-IoU criterion.</p>
+        <p>Read together, these say the detector is both trustworthy when it fires (high precision) and thorough (high recall) — the balance that actually matters for a safety use-case, where a missed violation is worse than a false alarm. The gap between mAP@50 and mAP@50-95 is expected and reflects how tightly the predicted boxes hug the true ones at higher IoU thresholds.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="cs-block">
+    <div class="cs-block__n">09</div>
+    <div>
+      <h2 class="cs-block__t">Challenges &amp; what I changed</h2>
+      <div class="cs-block__body">
+        <p>Two problems ate most of the time. First, detection quality was uneven across classes early on; per-class precision/recall pointed at class imbalance and a few mislabelled frames, so I rebalanced sampling, added augmentation, and retrained — which lifted the overall mAP. Second, the training environment kept breaking on version mismatches between PyTorch, Ultralytics, and CUDA; pinning versions in an isolated environment made runs reproducible.</p>
+        <p>The lesson that stuck: in detection, the metric that looks worst is usually telling you something specific about the data — listen to it before touching the model.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="cs-block">
+    <div class="cs-block__n">10</div>
+    <div>
+      <h2 class="cs-block__t">What's next</h2>
+      <div class="cs-block__body">
+        <p>The current model is a strong baseline. From here I want to push the dataset wider (more sites, lighting, and camera angles), test smaller model variants for edge deployment, and wrap the inference in a small alerting layer so a flagged frame becomes an actionable notification rather than just a drawn box.</p>
+        <ul>
+          <li>Expand and diversify the dataset to close remaining gaps.</li>
+          <li>Benchmark speed vs. accuracy across YOLO11 sizes for real-time use.</li>
+          <li>Add a lightweight alert/log layer around detections.</li>
+        </ul>
+        <div class="stackrow" style="margin-top:1.4rem">
+          <a class="btn btn--ghost" href="https://github.com/rudra5090" target="_blank" rel="noopener">View on GitHub</a>
+          <a class="btn btn--ghost" href="index.html#work">Back to all work</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__foot" style="border-top:1px solid var(--border);padding-top:1.5rem">
+      <span>© <span class="js-year">2026</span> Rudranarayan Debata</span>
+      <a class="to-top" href="index.html">Home
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    // Theme toggle
+    var root = document.documentElement;
+    function apply(t){ root.setAttribute("data-theme", t); try{ localStorage.setItem("rudra-theme", t); }catch(e){} }
+    document.querySelectorAll(".theme-toggle").forEach(function (b) {
+      b.addEventListener("click", function () {
+        apply(root.getAttribute("data-theme") === "dark" ? "light" : "dark");
+      });
+    });
+    // Year
+    document.querySelectorAll(".js-year").forEach(function (el) { el.textContent = new Date().getFullYear(); });
+  })();
+</script>
+</body>
+</html>
