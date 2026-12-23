@@ -13,7 +13,7 @@ window.RUDRA = {
     headline: ["I build ", "intelligent", " software."],
     sub: "AI developer and data analyst focused on practical machine learning, computer vision, and turning data into useful decisions. I build, evaluate, and improve systems with a strong foundation in computer science.",
     status: "Currently building & learning",
-    location: "Bhubaneswar, Odisha, India",
+    location: "Jajpur, Odisha, India",
     email: "rudranarayandebata52@gmail.com",
     phone: "+91 70086 97839",
     github: "https://github.com/rudra5090",
@@ -22,7 +22,7 @@ window.RUDRA = {
     leetcode: "https://leetcode.com/u/rudra5090/", // existing LeetCode profile URL
     portrait: "assets/rudra-portrait.jpg",        // hero (editorial B&W)
     headshot: "assets/rudra-headshot.jpg",        // about section
-    resume: "resume.pdf"                          // your resume PDF
+    resume: "assets/Rudranarayan_Debata_CV.pdf"   // current CV PDF
   },
 
   // ---- Who is Rudra: four ideas ----
@@ -101,13 +101,24 @@ window.RUDRA = {
       tech: ["Python", "Pandas", "Scikit-learn", "Matplotlib"],
       year: "2025",
       metrics: [], github: "https://github.com/rudra5090/Wholesale-customer-segmention", demo: "", caseStudy: ""
+    },
+    {
+      n: "05", id: "student-db", cover: "database",
+      featured: true,
+      name: "Student Database Management System",
+      cats: ["database"],
+      desc: "A relational database application for managing student records and supporting data retrieval and reporting.",
+      problem: "Organizing student records requires reliable data operations and useful joined reports.",
+      tech: ["SQL", "MySQL", "CRUD Operations", "Relational Joins"],
+      metrics: [], github: "", demo: "", caseStudy: ""
     }
   ],
 
   filters: [
     { key: "all", label: "All" },
     { key: "vision", label: "Computer Vision" },
-    { key: "ml", label: "Machine Learning" }
+    { key: "ml", label: "Machine Learning" },
+    { key: "database", label: "Data & Databases" }
   ],
 
   // ---- How I solve problems ----
@@ -180,7 +191,7 @@ window.RUDRA = {
   stack: [
     { cat: "Languages", items: [
       { n: "Python", in: ["yolo", "car", "maint", "segment"] },
-      "Java", "JavaScript", "HTML", "CSS"
+      "Java", "C", "SQL", "JavaScript", "HTML", "CSS"
     ] },
     { cat: "AI / ML", items: [
       { n: "Machine Learning", in: ["yolo", "car", "maint", "segment"] },
@@ -190,14 +201,16 @@ window.RUDRA = {
       { n: "Scikit-learn", in: ["car", "maint", "segment"] },
       { n: "Pandas", in: ["car", "maint", "segment"] },
       { n: "NumPy", in: ["car"] },
-      { n: "Matplotlib", in: ["car", "segment"] }
+      { n: "Matplotlib", in: ["car", "segment"] },
+      "Supervised Learning", "Regression", "Data Preprocessing", "Feature Engineering", "Model Evaluation", "YOLOv8", "MediaPipe", "CatBoost", "Streamlit"
     ] },
     { cat: "Development", items: [
       { n: "Git", in: ["maint", "segment"] },
       { n: "GitHub", in: ["maint", "segment"] },
-      "VS Code", "Jupyter"
+      "VS Code", "Jupyter", "Jupyter Notebook", "Linux"
     ] },
-    { cat: "Cloud", items: ["AWS", "Google Cloud"] },
+    { cat: "Databases", items: ["MySQL", "DBMS", "CRUD Operations", "Relational Joins"] },
+    { cat: "Cloud", items: ["AWS", "Google Cloud Platform (GCP)"] },
     { cat: "Core CS", items: ["Data Structures", "Algorithms", "OOP", "DBMS", "Operating Systems", "Computer Networks"] }
   ],
 
@@ -232,6 +245,15 @@ window.RUDRA = {
       evidence: "Source on GitHub",
       href: "https://github.com/rudra5090/predictive-maintenance-system",
       hrefLabel: "View the repository"
+    },
+    {
+      id: "student-db", cover: "database",
+      name: "Student Database Management System",
+      tagline: "Relational student records with CRUD operations and JOIN-based reporting.",
+      skills: ["SQL", "MySQL", "CRUD Operations", "Relational Joins"],
+      evidence: "Student record management and data retrieval",
+      href: "",
+      hrefLabel: ""
     }
   ],
 
@@ -259,25 +281,25 @@ window.RUDRA = {
 
   // ---- Experience (real only) ----
   experience: [
-    { yr: "May–June", t: "Machine Learning Intern", org: "Jindal Stainless Limited (JSL)",
-      d: "Developed an AI-Based Worker Safety Monitoring system using Python, YOLO11, OpenCV, and machine-learning techniques to identify safety-helmet usage.",
-      tags: ["Machine Learning", "YOLO11", "Computer Vision", "OpenCV"],
+    { yr: "May – June 2026", t: "Machine Learning Intern", org: "Jindal Stainless Limited (JSL)",
+      d: "Developed a YOLO11-based worker safety monitoring system to identify safety-helmet usage, and worked with Python machine-learning workflows including data preparation, feature exploration, model development, and evaluation for industrial applications.",
+      tags: ["Python", "Machine Learning", "YOLO11", "Computer Vision", "OpenCV"],
       caseStudy: "case-yolo.html" },
-    { yr: "Aug – Nov 2025", t: "Intern", org: "InternsElite",
-      d: "Four-month internship focused on hands-on software and technology work. [ADD a line on your responsibilities and what you built or learned.]",
-      tags: ["Internship", "Software"] },
-    { yr: "Oct 2025 – Present", t: "Member", org: "Google Developer Groups — India",
-      d: "Member of Google Developer Groups (and GDG on Campus, Oct 2025 – Mar 2026) — community events, talks, and hands-on sessions across Google technologies.",
-      tags: ["Community", "Google technologies", "GDG on Campus"] }
+    { yr: "Aug – Nov 2025", t: "AI & Machine Learning Intern", org: "InternsElite | Bangalore, India",
+      d: "Built machine-learning models in Python and performed data cleaning and preprocessing on real-world datasets.",
+      tags: ["Python", "Machine Learning", "Data Cleaning", "Data Preprocessing"] },
+    { yr: "Aug 2025 – Present", t: "Community Member & Cloud Cohort Participant", org: "GDG Cloud Bhubaneswar | Bhubaneswar, Odisha",
+      d: "Participating in a guided 9-week Google Cloud cohort covering GCP fundamentals and deployment strategies, alongside technical workshops and community meetups on cloud technologies.",
+      tags: ["Google Cloud Platform", "Cloud Fundamentals", "Deployment", "Community"] }
   ],
 
   // ---- Education ----
   education: [
-    { yr: "Aug 2025 – Aug 2027", t: "B.Tech, Computer Science and Engineering", org: "C. V. Raman Global University, Bhubaneswar",
-      d: "Pursuing a Bachelor of Technology in Computer Science and Engineering, building depth across CS core and applied fields.",
+    { yr: "Jul 2025 – Jul 2028", t: "B.Tech, Computer Science & Engineering", org: "C.V. Raman Global University, Bhubaneswar, Odisha",
+      d: "Pursuing a Bachelor of Technology in Computer Science and Engineering. CGPA: 9.01.",
       tags: ["Data Structures", "Algorithms", "OOP", "DBMS", "Operating Systems", "Computer Networks"] },
-    { yr: "Oct 2022 – Jun 2025", t: "Diploma, Computer Science", org: "DRIEMS University",
-      d: "Completed a diploma in Computer Science — the foundation in programming, databases, and core computing.",
+    { yr: "Jun 2022 – May 2025", t: "Diploma, Computer Science & Engineering", org: "DRIEMS Polytechnic, Cuttack, Odisha",
+      d: "Completed a Diploma in Computer Science and Engineering. CGPA: 8.33.",
       tags: ["Programming", "Databases", "Fundamentals"] },
     { yr: "—", t: "Schooling", org: "Odanga Government High School",
       d: "Where the curiosity about computers and how software works first started.",
@@ -287,7 +309,9 @@ window.RUDRA = {
   // ---- Certifications (real — from profile) ----
   certs: [
     { badge: "AWS",       t: "AWS Cloud Practitioner Essentials", issuer: "AWS Training & Certification", yr: "Sep 2026", link: "" },
-    { badge: "Java",      t: "Java Programming Fundamentals",   issuer: "",                          yr: "", link: "" },
+    { badge: "Java",      t: "Java Programming Fundamentals — Java Programming", issuer: "Infosys Springboard", yr: "", link: "" },
+    { badge: "AI",         t: "Python Programming & Artificial Intelligence", issuer: "", yr: "", link: "" },
+    { badge: "AI",         t: "Digital Productivity with AI", issuer: "", yr: "", link: "" },
     { badge: "AI",        t: "Claude Academy: Claude 101",       issuer: "Anthropic — Claude Academy", yr: "", link: "" },
     { badge: "Community", t: "Google Developer Group Member",    issuer: "Google Developer Groups",    yr: "", link: "" },
     {

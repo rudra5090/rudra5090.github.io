@@ -415,6 +415,7 @@ body.cursor-ready.cursor-hover .cursor-ring{ width:54px; height:54px; background
 .contact__title{ font-size:var(--step-5); line-height:1; }
 .contact__title b{ color:var(--accent); }
 .contact__links{ display:grid; gap:1rem; margin-top:1.6rem; }
+.contact__resume{ margin-top:1.2rem; }
 .clink{ display:flex; align-items:center; gap:.9rem; padding:1rem 1.2rem; border:1px solid var(--border); border-radius:var(--r); background:var(--surface); transition:border-color .3s,transform .3s; }
 .clink:hover{ border-color:var(--accent); transform:translateX(4px); }
 .clink .ico{ color:var(--accent); display:flex; }
