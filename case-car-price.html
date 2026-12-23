@@ -3,19 +3,35 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Car Price Prediction — Rudranarayan Debata</title>
-<meta name="description" content="Case study: a machine-learning project predicting used-car prices from historical data, comparing Linear Regression, KNN, Decision Tree, and Random Forest with Scikit-learn.">
+<title>Car Price Prediction | Rudranarayan Debata — AI Developer &amp; Data Analyst</title>
+<meta name="description" content="Rudranarayan Debata presents a machine-learning project predicting used-car prices and comparing four regression approaches with Scikit-learn.">
 <meta name="author" content="Rudranarayan Debata">
 <meta name="theme-color" content="#131210" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#F4EFE6" media="(prefers-color-scheme: light)">
 <link rel="canonical" href="https://rudra5090.github.io/case-car-price.html">
 
 <meta property="og:type" content="article">
-<meta property="og:title" content="Car Price Prediction — Case Study">
-<meta property="og:description" content="Predicting used-car prices with Scikit-learn — comparing Linear Regression, KNN, Decision Tree, and Random Forest.">
+<meta property="og:site_name" content="Rudranarayan Debata">
+<meta property="og:title" content="Car Price Prediction | Rudranarayan Debata — AI Developer &amp; Data Analyst">
+<meta property="og:description" content="Rudranarayan Debata presents a machine-learning project predicting used-car prices and comparing four regression approaches with Scikit-learn.">
 <meta property="og:url" content="https://rudra5090.github.io/case-car-price.html">
 <meta property="og:image" content="https://rudra5090.github.io/assets/rudra-headshot.jpg">
+<meta property="og:image:alt" content="Portrait of Rudranarayan Debata">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Car Price Prediction | Rudranarayan Debata — AI Developer &amp; Data Analyst">
+<meta name="twitter:description" content="Rudranarayan Debata presents a machine-learning project predicting used-car prices and comparing four regression approaches with Scikit-learn.">
+<meta name="twitter:image" content="https://rudra5090.github.io/assets/rudra-headshot.jpg">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CreativeWork",
+  "name": "Car Price Prediction",
+  "description": "A machine-learning project comparing Linear Regression, K-Nearest Neighbours, Decision Tree, and Random Forest for used-car price prediction.",
+  "author": { "@type": "Person", "name": "Rudranarayan Debata", "jobTitle": "AI Developer | Data Analyst", "url": "https://rudra5090.github.io/", "sameAs": ["https://github.com/rudra5090", "https://www.linkedin.com/in/rudranarayan-debata-56aa742b2/"] },
+  "about": ["Machine Learning", "Regression", "Data Analysis"]
+}
+</script>
 
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%23131210'/%3E%3Ctext x='50' y='71' font-family='monospace' font-size='62' font-weight='700' fill='%23E8A24A' text-anchor='middle'%3ER%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -124,7 +140,6 @@
       <h2 class="cs-block__t">Dataset</h2>
       <div class="cs-block__body">
         <p>The model was trained on a historical used-car dataset where each row is one vehicle and the target column is its price. Features included the usual price-driving attributes such as year/age, kilometres driven, fuel type, transmission, and other categorical descriptors.</p>
-        <p><em>[ADD dataset source/name, number of rows, and the exact feature columns you used.]</em></p>
       </div>
     </div>
   </div>
@@ -187,7 +202,7 @@
       <h2 class="cs-block__t">Evaluation approach</h2>
       <div class="cs-block__body">
         <p>Each model was trained on the training split and scored on the held-out test split, so the comparison reflects how well each generalises to cars it hasn't seen. For a regression task the natural yardsticks are error-based (how far off the predicted price is on average) and fit-based (how much of the price variation the model explains).</p>
-        <p><em>[ADD the exact metrics you recorded — e.g. R², MAE, RMSE — and each model's score, so the comparison is concrete. I've left these out rather than invent numbers.]</em></p>
+        <p>Model scores are not included here because verified evaluation values were not available in the portfolio source.</p>
       </div>
     </div>
   </div>
@@ -223,7 +238,7 @@
           <li>Record the final metric table and wrap the best model in a tiny prediction interface.</li>
         </ul>
         <div class="stackrow" style="margin-top:1.4rem">
-          <a class="btn btn--ghost" href="https://github.com/rudra5090" target="_blank" rel="noopener">View on GitHub</a>
+          <a class="btn btn--ghost" href="https://github.com/rudra5090/Used-Car-Price-Prediction" target="_blank" rel="noopener">View project repository</a>
           <a class="btn btn--ghost" href="index.html#work">Back to all work</a>
         </div>
       </div>

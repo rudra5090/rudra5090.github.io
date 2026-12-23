@@ -155,12 +155,14 @@ https://github.com/rudra5090/Wholesale-customer-segmention
 
 ### Jindal Stainless
 
-**Intern · May 2026 – August 2026**  
-Jajpur, Odisha
+**Machine Learning Intern · May–June**
 
-Four-month internship where I worked on an **AI-based worker safety monitoring system** using Python, OpenCV, YOLO, and machine learning.
+Jindal Stainless Limited (JSL)
 
-**Technologies:** `Python` · `OpenCV` · `YOLO` · `Machine Learning`
+Developed an **AI-Based Worker Safety Monitoring** project using Python, YOLO11, OpenCV, and machine-learning techniques to identify safety-helmet usage.
+
+**Technologies:** `Python` · `YOLO11` · `OpenCV` · `Machine Learning`
+
 
 ### InternsElite
 
@@ -235,6 +237,13 @@ October 2022 – June 2025
 - 🔍 SEO configuration with `robots.txt` and `sitemap.xml`
 
 ---
+
+## GitHub Pages Deployment
+
+This repository is the portfolio user site (`rudra5090.github.io`). Publish from the `main` branch and repository root. The local `_backup/` archive is excluded by `.gitignore` and must not be added to the public site.
+
+---
+
 
 ## 📁 Project Structure
 

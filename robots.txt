@@ -2,4 +2,7 @@ User-agent: *
 Allow: /
 Disallow: /404.html
 
+# Keep the private editing backup out of search indexes.
+Disallow: /_backup/
+
 Sitemap: https://rudra5090.github.io/sitemap.xml

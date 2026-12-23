@@ -9,9 +9,9 @@ window.RUDRA = {
     name: "Rudranarayan Debata",
     display: "RUDRANARAYAN DEBATA",
     brand: "RUDRA",
-    role: "Computer Science Student · Developer · ML Enthusiast",
+    role: "AI Developer | Data Analyst",
     headline: ["I build ", "intelligent", " software."],
-    sub: "Computer Science student with a foundation in core programming, building solutions in machine learning, computer vision, and cloud — and steadily sharpening problem solving.",
+    sub: "AI developer and data analyst focused on practical machine learning, computer vision, and turning data into useful decisions. I build, evaluate, and improve systems with a strong foundation in computer science.",
     status: "Currently building & learning",
     location: "Bhubaneswar, Odisha, India",
     email: "rudranarayandebata52@gmail.com",
@@ -19,7 +19,7 @@ window.RUDRA = {
     github: "https://github.com/rudra5090",
     githubUser: "rudra5090",
     linkedin: "https://www.linkedin.com/in/rudranarayan-debata-56aa742b2/",
-    leetcode: "https://leetcode.com/u/rudra5090/",             // add your LeetCode profile URL
+    leetcode: "https://leetcode.com/u/rudra5090/", // existing LeetCode profile URL
     portrait: "assets/rudra-portrait.jpg",        // hero (editorial B&W)
     headshot: "assets/rudra-headshot.jpg",        // about section
     resume: "resume.pdf"                          // your resume PDF
@@ -49,9 +49,10 @@ window.RUDRA = {
   projects: [
     {
       n: "01", id: "yolo", cover: "yolo",
+      featured: true,
       name: "AI-Based Worker Safety Monitoring",
       cats: ["vision"],
-      desc: "A computer-vision system that detects safety-helmet usage to support worker-safety monitoring, built on YOLO11.",
+      desc: "A JSL internship project using YOLO11 and computer vision to identify safety-helmet usage for worker-safety monitoring.",
       problem: "Manual monitoring of PPE compliance is slow and error-prone on busy sites.",
       tech: ["Python", "YOLO11", "OpenCV", "PyTorch", "Ultralytics"],
       year: "2025",
@@ -61,12 +62,13 @@ window.RUDRA = {
         { v: "92.2%", l: "mAP@50" },
         { v: "72.2%", l: "mAP@50-95" }
       ],
-      github: "https://github.com/rudra5090/AI-Based-Worker-Safety-Monitoring-Using-YOLO11",  
-      demo: "",                                  
+      github: "https://github.com/rudra5090/AI-Based-Worker-Safety-Monitoring-Using-YOLO11",
+      demo: "",
       caseStudy: "case-yolo.html"
     },
     {
       n: "02", id: "car", cover: "car",
+      featured: true,
       name: "Car Price Prediction",
       cats: ["regression", "ml"],
       desc: "A machine-learning project predicting used-car prices from historical vehicle data, comparing several ML approaches.",
@@ -75,12 +77,13 @@ window.RUDRA = {
       year: "2025",
       metrics: [],                               // no invented numbers — add real ones later
       models: ["Linear Regression", "KNN", "Decision Tree", "Random Forest"],
-      github: "https://github.com/rudra5090/Car-Price-Prediction",  
+      github: "https://github.com/rudra5090/Used-Car-Price-Prediction",
       demo: "",
       caseStudy: "case-car-price.html"
     },
     {
       n: "03", id: "maint", cover: "maint",
+      featured: true,
       name: "Predictive Maintenance System",
       cats: ["predictive", "ml"],
       desc: "A machine-learning system that predicts equipment failures before they happen — learning from operational data so maintenance can be planned proactively instead of reacting to a breakdown.",
@@ -110,7 +113,7 @@ window.RUDRA = {
   // ---- How I solve problems ----
   think: ["Understand", "Break down", "Brute force", "Analyze complexity", "Optimize", "Implement", "Test", "Improve"],
 
-  // ---- Things that didn't work ----
+  // ---- Things that didn't work (edit to your real experiences) ----
   fails: [
     {
       problem: "Detection quality was uneven across classes early in the YOLO project.",
@@ -233,73 +236,45 @@ window.RUDRA = {
   ],
 
   // ---- LeetCode ----
-leetcode: {
-  total: "38",
-  easy: "18",
-  medium: "16",
-  hard: "4",
-  acceptance: "78.2%",
-  topics: [
-    "Arrays",
-    "Strings",
-    "Searching",
-    "Sorting",
-    "Stack",
-    "Linked List",
-    "Trees",
-    "Graphs",
-    "Dynamic Programming"
-  ],
-  recent: [
-    "Merge Two Sorted Lists",
-    "Container With Most Water",
-    "Removing Minimum and Maximum From Array",
-    "Make Lexicographically Smallest Array by Swapping Elements"
-  ]
-},
+  leetcode: {
+    total: "38", easy: "18", medium: "16", hard: "4", acceptance: "78.2%",
+    topics: ["Arrays", "Strings", "Searching", "Sorting", "Stack", "Linked List", "Trees", "Graphs", "Dynamic Programming"],
+    recent: [
+      "Merge Two Sorted Lists",
+      "Container With Most Water",
+      "Removing Minimum and Maximum From Array",
+      "Make Lexicographically Smallest Array by Swapping Elements"
+    ]
+  },
 
   // ---- Journey ----
   journey: [
     { yr: "2022", t: "Diploma in Computer Science", d: "Began a diploma at DRIEMS University — the first real grounding in programming and how computers actually work." },
     { yr: "2025", t: "B.Tech & the developer community", d: "Started B.Tech in Computer Science at C. V. Raman Global University and joined Google Developer Groups." },
-    { yr: "2025", t: "First internship & first ML projects", d: "Interned at InternsElite and built the YOLO11 safety-monitoring system and the car-price prediction model." },
-    { yr: "2026", t: "Internship at Jindal Stainless", d: "Four months applying and expanding my skills in a real industrial setting." },
+    { yr: "2025", t: "Internship at InternsElite", d: "Completed an internship at InternsElite while continuing to build practical software and machine-learning experience." },
+    { yr: "May–June", t: "Machine Learning Intern at Jindal Stainless Limited", d: "Developed an AI-based worker safety monitoring project using Python, YOLO11, OpenCV, and machine-learning techniques to identify safety-helmet usage." },
     { yr: "Now", t: "Cloud & problem solving", d: "Completed AWS Cloud Practitioner Essentials in September 2026, and practicing DSA while going deeper into machine learning, computer vision, and cloud." },
     { yr: "Next", t: "Build. Solve. Learn. Improve.", d: "Grow into an engineer who ships thoughtful, intelligent software.", future: true }
   ],
 
   // ---- Experience (real only) ----
-// ---- Experience (real only) ----
-experience: [
-  {
-    yr: "May – Aug 2026",
-    t: "Intern",
-    org: "Jindal Stainless",
-    d: "Four-month internship at Jindal Stainless in Jajpur, Odisha, where I worked on an AI-based worker safety monitoring system using Python, OpenCV, YOLO, and machine learning.",
-    tags: ["Internship", "Python", "OpenCV", "YOLO", "Machine Learning"]
-  },
-
-  {
-    yr: "Aug – Nov 2025",
-    t: "Intern",
-    org: "InternsElite",
-    d: "Four-month internship focused on building foundational skills in machine learning and applying ML concepts through hands-on learning and projects. Worked with Python, data preprocessing, exploratory data analysis, model training, and basic model evaluation.",
-    tags: ["Internship", "Python", "Machine Learning", "Data Preprocessing", "Model Training"]
-  },
-
-  {
-    yr: "Oct 2025 – Present",
-    t: "Member",
-    org: "Google Developer Groups — India",
-    d: "Member of Google Developer Groups (and GDG on Campus, Oct 2025 – Mar 2026) — community events, talks, and hands-on sessions across Google technologies.",
-    tags: ["Community", "Google technologies", "GDG on Campus"]
-  }
-],
+  experience: [
+    { yr: "May–June", t: "Machine Learning Intern", org: "Jindal Stainless Limited (JSL)",
+      d: "Developed an AI-Based Worker Safety Monitoring system using Python, YOLO11, OpenCV, and machine-learning techniques to identify safety-helmet usage.",
+      tags: ["Machine Learning", "YOLO11", "Computer Vision", "OpenCV"],
+      caseStudy: "case-yolo.html" },
+    { yr: "Aug – Nov 2025", t: "Intern", org: "InternsElite",
+      d: "Four-month internship focused on hands-on software and technology work. [ADD a line on your responsibilities and what you built or learned.]",
+      tags: ["Internship", "Software"] },
+    { yr: "Oct 2025 – Present", t: "Member", org: "Google Developer Groups — India",
+      d: "Member of Google Developer Groups (and GDG on Campus, Oct 2025 – Mar 2026) — community events, talks, and hands-on sessions across Google technologies.",
+      tags: ["Community", "Google technologies", "GDG on Campus"] }
+  ],
 
   // ---- Education ----
   education: [
-    { yr: "Aug 2025 – Aug 2027", t: "B.Tech, Computer Science", org: "C. V. Raman Global University, Bhubaneswar",
-      d: "Pursuing a Bachelor of Technology in Computer Science, building depth across CS core and applied fields.",
+    { yr: "Aug 2025 – Aug 2027", t: "B.Tech, Computer Science and Engineering", org: "C. V. Raman Global University, Bhubaneswar",
+      d: "Pursuing a Bachelor of Technology in Computer Science and Engineering, building depth across CS core and applied fields.",
       tags: ["Data Structures", "Algorithms", "OOP", "DBMS", "Operating Systems", "Computer Networks"] },
     { yr: "Oct 2022 – Jun 2025", t: "Diploma, Computer Science", org: "DRIEMS University",
       d: "Completed a diploma in Computer Science — the foundation in programming, databases, and core computing.",
@@ -310,33 +285,33 @@ experience: [
   ],
 
   // ---- Certifications (real — from profile) ----
-certs: [
-  { badge: "AWS",       t: "AWS Cloud Practitioner Essentials", issuer: "AWS Training & Certification", yr: "Sep 2026", link: "" },
-  { badge: "Java",      t: "Java Programming Fundamentals",   issuer: "",                          yr: "", link: "" },
-  { badge: "AI",        t: "Claude Academy: Claude 101",       issuer: "Anthropic — Claude Academy", yr: "", link: "" },
-  { badge: "Community", t: "Google Developer Group Member",    issuer: "Google Developer Groups",    yr: "", link: "" },
-  {
-    badge: "Training",
-    t: "100 Hours Employment Orientation Program",
-    issuer: "LabourNet Livelihood Foundation — supported by Infosys Foundation",
-    yr: "Mar – Apr 2025",
-    link: ""
-  },
+  certs: [
+    { badge: "AWS",       t: "AWS Cloud Practitioner Essentials", issuer: "AWS Training & Certification", yr: "Sep 2026", link: "" },
+    { badge: "Java",      t: "Java Programming Fundamentals",   issuer: "",                          yr: "", link: "" },
+    { badge: "AI",        t: "Claude Academy: Claude 101",       issuer: "Anthropic — Claude Academy", yr: "", link: "" },
+    { badge: "Community", t: "Google Developer Group Member",    issuer: "Google Developer Groups",    yr: "", link: "" },
+    {
+      badge: "Training",
+      t: "100 Hours Employment Orientation Program",
+      issuer: "LabourNet Livelihood Foundation — supported by Infosys Foundation",
+      yr: "Mar – Apr 2025",
+      link: ""
+    },
+    {
+      badge: "Workshop",
+      t: "Python Uncharted: From Fundamental to Frontier Technologies",
+      issuer: "DRIEMS Polytechnic",
+      yr: "Apr 2025",
+      link: ""
+    }
+  ],
 
-  {
-    badge: "Workshop",
-    t: "Python Uncharted: From Fundamental to Frontier Technologies",
-    issuer: "DRIEMS Polytechnic",
-    yr: "Apr 2025",
-    link: ""
-  }
-],
   // ---- Achievements (verified only) ----
   achievements: [
     { badge: "Cloud", t: "Completed AWS Cloud Practitioner Essentials — AWS Training & Certification", yr: "Sep 2026" },
-    { badge: "Experience", t: "Completed a 4-month internship at Jindal Stainless", yr: "2026" },
+    { badge: "Experience", t: "Machine Learning Intern at Jindal Stainless Limited (JSL)", yr: "May–June" },
     { badge: "Experience", t: "Completed a 4-month internship at InternsElite", yr: "2025" },
     { badge: "Community", t: "Member of Google Developer Groups & GDG on Campus", yr: "2025 – Present" },
-    { badge: "Projects", t: "Built and evaluated a YOLO11 computer-vision system (mAP@50 92.2%)", yr: "2025" }
+    { badge: "Projects", t: "Built and evaluated a YOLO11 computer-vision system (mAP@50 92.2%)", yr: "May–June" }
   ]
 };

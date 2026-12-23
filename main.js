@@ -170,17 +170,17 @@
   (function projects() {
     if (!D.projects) return;
     render("filters", (D.filters || []).map(function (f, i) {
-      return '<button class="filter' + (i === 0 ? " active" : "") + '" data-f="' + f.key + '">' + esc(f.label) + "</button>";
+      return '<button class="filter' + (i === 0 ? " active" : "") + '" type="button" aria-pressed="' + (i === 0 ? "true" : "false") + '" data-f="' + f.key + '">' + esc(f.label) + "</button>";
     }).join(""));
     render("projects", D.projects.map(function (p) {
       var metrics = (p.metrics && p.metrics.length) ? '<div class="pcard__metrics">' + p.metrics.map(function (m) { return "<div><b data-count>" + esc(m.v) + "</b><span>" + esc(m.l) + "</span></div>"; }).join("") + "</div>" : "";
       var tags = (p.tech || []).map(function (t) { return '<span class="ptag">' + esc(t) + "</span>"; }).join("");
       var links = "";
       if (p.caseStudy) links += '<a class="plink plink--solid" href="' + esc(p.caseStudy) + '">Case study</a>';
-      links += '<a class="plink" ' + (p.github ? 'href="' + esc(p.github) + '" target="_blank" rel="noopener"' : 'aria-disabled="true"') + '>GitHub</a>';
-      links += '<a class="plink" ' + (p.demo ? 'href="' + esc(p.demo) + '" target="_blank" rel="noopener"' : 'aria-disabled="true"') + '>Live demo</a>';
-      return '<article class="pcard" data-cats="' + esc((p.cats || []).join(" ")) + '">' +
-        '<div class="pcard__media"><span class="pcard__n mono">' + esc(p.n) + '</span><span class="pcard__cat mono">' + esc((p.cats && p.cats[0] || "").toUpperCase()) + '</span>' + cover(p.cover) + '</div>' +
+      if (p.github && p.github.indexOf("[ADD") === -1) links += '<a class="plink" href="' + esc(p.github) + '" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>';
+      if (p.demo && p.demo.indexOf("[ADD") === -1) links += '<a class="plink" href="' + esc(p.demo) + '" target="_blank" rel="noopener">Live demo <span aria-hidden="true">↗</span></a>';
+      return '<article class="pcard' + (p.featured ? ' pcard--featured' : '') + '" data-cats="' + esc((p.cats || []).join(" ")) + '">' +
+        '<div class="pcard__media"><span class="pcard__n mono">' + esc(p.n) + '</span><span class="pcard__cat mono">' + esc((p.cats && p.cats[0] || "").toUpperCase()) + '</span>' + (p.featured ? '<span class="pcard__flag mono">FEATURED</span>' : '') + cover(p.cover) + '</div>' +
         '<div class="pcard__body"><h3 class="pcard__title">' + esc(p.name) + '</h3><p class="pcard__desc">' + esc(p.desc) + '</p>' +
         '<p class="pcard__solve">' + esc(p.problem) + '</p>' + metrics + '<div class="pcard__tags">' + tags + '</div></div>' +
         '<div class="pcard__links">' + links + '</div></article>';
@@ -190,11 +190,13 @@
       var b = e.target.closest(".filter"); if (!b) return;
       $$(".filter", fbar).forEach(function (f) { f.classList.remove("active"); });
       b.classList.add("active");
+      b.setAttribute("aria-pressed", "true");
       var key = b.getAttribute("data-f");
       $$(".pcard").forEach(function (c) {
         var cats = c.getAttribute("data-cats") || "";
         c.classList.toggle("hide", !(key === "all" || cats.split(" ").indexOf(key) !== -1));
       });
+      $$(".filter", fbar).forEach(function (f) { if (f !== b) f.setAttribute("aria-pressed", "false"); });
     });
   })();
 
@@ -309,8 +311,9 @@
       var d = editorial(e.d);
       var note = (isLocalPreview && d.todos.length)
         ? '<p class="todo mono">TODO ' + esc(d.todos.join(" ")) + "</p>" : "";
-      return '<article class="entry"><div class="entry__yr mono">' + esc(e.yr) + '</div><h3 class="entry__t">' + esc(e.t) + '</h3>' +
-        '<div class="entry__org">' + esc(e.org) + '</div><p class="entry__d">' + esc(d.text) + '</p>' + note +
+      var caseLink = e.caseStudy ? '<a class="entry__case" href="' + esc(e.caseStudy) + '">Explore the project <span aria-hidden="true">→</span></a>' : "";
+      return '<article class="entry' + (e.org && e.org.indexOf("Jindal Stainless") !== -1 ? ' entry--featured' : '') + '"><div class="entry__yr mono">' + esc(e.yr) + '</div><h3 class="entry__t">' + esc(e.t) + '</h3>' +
+        '<div class="entry__org">' + esc(e.org) + '</div><p class="entry__d">' + esc(d.text) + '</p>' + note + caseLink +
         '<div class="entry__tags">' + tags + '</div></article>';
     }).join("");
   }

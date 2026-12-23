@@ -563,3 +563,67 @@ body.cursor-ready.cursor-hover .cursor-ring{ width:54px; height:54px; background
   #hero-canvas{ display:none; }
   .hero__status .live::after{ display:none; }
 }
+
+/* ---------- 2026 portfolio refinement ---------- */
+.hero{ isolation:isolate; }
+.hero::before{ content:""; position:absolute; z-index:0; width:min(42vw,38rem); aspect-ratio:1; right:-12rem; top:8%; border:1px solid color-mix(in srgb,var(--accent) 15%,transparent); border-radius:50%; pointer-events:none; }
+.hero__grid{ grid-template-columns:minmax(0,1.15fr) minmax(17rem,.72fr); gap:clamp(2rem,5vw,5.5rem); }
+.hero__text{ max-width:48rem; }
+.hero__eyebrow{ display:flex; align-items:center; gap:.6rem; font-weight:600; letter-spacing:.12em; }
+.hero__eyebrow span{ opacity:.55; }
+.hero__headline{ max-width:20ch; }
+.hero__sub{ max-width:43ch; }
+.hero__aside{ justify-self:end; width:min(100%,26rem); }
+.hero .portrait{ border-radius:clamp(1.2rem,2vw,2rem); box-shadow:0 30px 80px -38px color-mix(in srgb,var(--text) 40%,transparent); }
+.hero .portrait::before{ content:""; position:absolute; z-index:2; inset:.65rem; border:1px solid rgba(255,255,255,.22); border-radius:calc(clamp(1.2rem,2vw,2rem) - .55rem); pointer-events:none; }
+.hero .portrait__tag{ left:1.25rem; bottom:1.25rem; }
+.hero__cta{ gap:.7rem; }
+.hero__socials{ gap:.65rem; }
+.hero__socials .icon-btn{ width:2.8rem; height:2.8rem; }
+.sec-head{ margin-bottom:clamp(2.2rem,3.5vw,3.8rem); }
+.projects{ grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(1rem,2.2vw,1.8rem); }
+.pcard{ border-radius:1.15rem; }
+.pcard--featured{ border-color:color-mix(in srgb,var(--accent) 32%,var(--border)); }
+.pcard--featured .pcard__media{ aspect-ratio:16/9; }
+.pcard__flag{ position:absolute; z-index:1; left:.9rem; bottom:.9rem; padding:.32em .65em; color:#fff; background:rgba(19,18,16,.72); border:1px solid rgba(255,255,255,.22); border-radius:999px; font-size:var(--step--2); letter-spacing:.07em; backdrop-filter:blur(8px); }
+.pcard:focus-within{ border-color:var(--accent); box-shadow:var(--shadow); }
+.pcard__media svg{ transition:transform .55s var(--ease),filter .35s var(--ease); }
+.pcard:hover .pcard__media svg{ filter:saturate(1.12); }
+.pcard__body{ padding:clamp(1.1rem,1.3vw,1.5rem); gap:.8rem; }
+.pcard__title{ text-wrap:pretty; }
+.pcard__links{ padding:0 clamp(1.1rem,1.3vw,1.5rem) clamp(1.1rem,1.3vw,1.5rem); }
+.filter{ min-height:2.75rem; }
+.entry--featured{ position:relative; padding:1.25rem 1.25rem 1.4rem; margin:0 0 .85rem; background:var(--surface); border:1px solid color-mix(in srgb,var(--accent) 38%,var(--border)); border-radius:var(--r); box-shadow:0 15px 45px -38px color-mix(in srgb,var(--accent) 60%,transparent); }
+.entry--featured + .entry{ border-top:1px solid var(--border); }
+.entry__case{ display:inline-flex; align-items:center; gap:.4rem; margin-top:.85rem; color:var(--accent); font-family:var(--font-mono); font-size:var(--step--1); font-weight:600; }
+.entry__case span{ transition:transform .2s var(--ease); }
+.entry__case:hover span{ transform:translateX(3px); }
+.nav__inner{ backdrop-filter:blur(16px); }
+.btn,.plink,.filter,.icon-btn,.clink,.entry__case{ -webkit-tap-highlight-color:transparent; }
+.btn,.plink,.filter,.icon-btn{ min-height:2.75rem; }
+.clink:hover{ transform:translateX(3px); }
+@media (max-width:1024px){
+  .hero__grid{ grid-template-columns:minmax(0,1fr) minmax(15rem,.7fr); gap:2rem; }
+  .hero__name{ font-size:clamp(3.5rem,7.2vw,5.6rem); }
+}
+@media (max-width:860px){
+  .hero{ min-height:auto; padding-top:6.3rem; padding-bottom:5rem; }
+  .hero__grid{ grid-template-columns:1fr; gap:1.8rem; }
+  .hero__aside{ order:-1; justify-self:start; width:min(58vw,18rem); }
+  .hero .portrait{ aspect-ratio:1/1.05; }
+  .hero__eyebrow{ margin-top:.9rem; }
+  .hero__name{ font-size:clamp(3rem,11vw,5.2rem); }
+  .hero__scroll{ display:none; }
+  .projects{ grid-template-columns:1fr; }
+  .pcard--featured .pcard__media{ aspect-ratio:16/9; }
+}
+@media (max-width:520px){
+  .hero{ padding-top:5.5rem; }
+  .hero__aside{ width:min(62vw,15.5rem); }
+  .hero__name{ font-size:clamp(2.8rem,13vw,4rem); }
+  .hero__headline{ font-size:var(--step-2); }
+  .hero__sub{ font-size:var(--step-0); }
+  .hero__cta .btn{ flex:1 1 auto; justify-content:center; }
+  .pcard__links{ gap:.5rem; }
+  .plink{ padding:.5em .8em; }
+}

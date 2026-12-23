@@ -3,19 +3,35 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AI-Based Worker Safety Monitoring (YOLO11) — Rudranarayan Debata</title>
-<meta name="description" content="Case study: a YOLO11 computer-vision system for worker-safety monitoring — detecting safety-helmet usage. Precision 89.7%, Recall 87.4%, mAP@50 92.2%.">
+<title>YOLO11 Worker Safety | Rudranarayan Debata — AI Developer &amp; Data Analyst</title>
+<meta name="description" content="How Rudranarayan Debata developed a YOLO11 and OpenCV worker safety monitoring system during a Machine Learning Internship at Jindal Stainless Limited (JSL).">
 <meta name="author" content="Rudranarayan Debata">
 <meta name="theme-color" content="#131210" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#F4EFE6" media="(prefers-color-scheme: light)">
 <link rel="canonical" href="https://rudra5090.github.io/case-yolo.html">
 
 <meta property="og:type" content="article">
-<meta property="og:title" content="AI-Based Worker Safety Monitoring (YOLO11) — Case Study">
-<meta property="og:description" content="A computer-vision system detecting safety-helmet usage. mAP@50 92.2%. Python · YOLO11 · OpenCV · PyTorch.">
+<meta property="og:site_name" content="Rudranarayan Debata">
+<meta property="og:title" content="YOLO11 Worker Safety | Rudranarayan Debata — AI Developer &amp; Data Analyst">
+<meta property="og:description" content="Rudranarayan Debata's JSL internship project uses Python, YOLO11, and OpenCV to identify safety-helmet usage.">
 <meta property="og:url" content="https://rudra5090.github.io/case-yolo.html">
 <meta property="og:image" content="https://rudra5090.github.io/assets/rudra-headshot.jpg">
+<meta property="og:image:alt" content="Portrait of Rudranarayan Debata">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="YOLO11 Worker Safety | Rudranarayan Debata — AI Developer &amp; Data Analyst">
+<meta name="twitter:description" content="Rudranarayan Debata's JSL internship project uses Python, YOLO11, and OpenCV to identify safety-helmet usage.">
+<meta name="twitter:image" content="https://rudra5090.github.io/assets/rudra-headshot.jpg">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CreativeWork",
+  "name": "AI-Based Worker Safety Monitoring Using YOLO11",
+  "description": "Worker safety monitoring project developed during a Machine Learning Internship at Jindal Stainless Limited, using Python, YOLO11, OpenCV, and machine-learning techniques to identify safety-helmet usage.",
+  "author": { "@type": "Person", "name": "Rudranarayan Debata", "jobTitle": "AI Developer | Data Analyst", "url": "https://rudra5090.github.io/", "sameAs": ["https://github.com/rudra5090", "https://www.linkedin.com/in/rudranarayan-debata-56aa742b2/"] },
+  "about": ["Machine Learning", "Computer Vision", "Worker Safety"]
+}
+</script>
 
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%23131210'/%3E%3Ctext x='50' y='71' font-family='monospace' font-size='62' font-weight='700' fill='%23E8A24A' text-anchor='middle'%3ER%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -92,8 +108,9 @@
   <p class="lede" style="max-width:60ch">A computer-vision system built on YOLO11 that detects safety-helmet usage from images and video, to support automated PPE-compliance monitoring on industrial sites.</p>
 
   <div class="cs-meta">
-    <span>Role<b>Solo — end to end</b></span>
-    <span>Year<b>2025</b></span>
+    <span>Role<b>Machine Learning Intern</b></span>
+    <span>Organization<b>Jindal Stainless Limited (JSL)</b></span>
+    <span>Duration<b>May–June</b></span>
     <span>Domain<b>Computer Vision</b></span>
     <span>Type<b>ML project</b></span>
   </div>
@@ -157,7 +174,7 @@
       <h2 class="cs-block__t">Overview</h2>
       <div class="cs-block__body">
         <p>Industrial and construction environments require workers to wear personal protective equipment (PPE) — a safety helmet being one of the most important. This project explores whether a modern object-detection model can watch a camera feed and flag, in real time, whether people in frame are wearing helmets.</p>
-        <p>I built the full pipeline end to end: preparing the dataset, training a YOLO11 detector, evaluating it honestly on held-out data, and rendering the predictions back onto the image so the result is easy to verify by eye.</p>
+        <p>During my Machine Learning Internship at Jindal Stainless Limited (JSL), I developed this worker-safety monitoring project using Python, YOLO11, OpenCV, and machine-learning techniques to identify safety-helmet usage.</p>
       </div>
     </div>
   </div>
@@ -194,7 +211,7 @@
       <h2 class="cs-block__t">Dataset</h2>
       <div class="cs-block__body">
         <p>The model was trained on a labelled safety-helmet detection dataset, with bounding-box annotations in YOLO format. Each image is paired with a text file listing the class and normalised box coordinates for every object.</p>
-        <p>The data was split into training and validation sets so that all reported metrics come from images the model never saw during training. <em>[ADD dataset source/name, image count, and class list — e.g. "helmet" / "no-helmet" / "head".]</em></p>
+        <p>The data was split into training and validation sets so that all reported metrics come from images the model never saw during training.</p>
       </div>
     </div>
   </div>
@@ -231,7 +248,6 @@
       <h2 class="cs-block__t">Training setup</h2>
       <div class="cs-block__body">
         <p>Training was run with the Ultralytics framework on top of PyTorch. The loss combines localisation (how well boxes fit), objectness (is there an object here), and classification (which class) — optimised together over many epochs while validation metrics were tracked to catch over-fitting.</p>
-        <p><em>[ADD your exact config: model size (e.g. yolo11n / yolo11s), epochs, batch size, image size, optimizer, and hardware — e.g. "trained for N epochs at 640×640 on a T4 GPU".]</em></p>
       </div>
     </div>
   </div>
@@ -270,7 +286,7 @@
           <li>Add a lightweight alert/log layer around detections.</li>
         </ul>
         <div class="stackrow" style="margin-top:1.4rem">
-          <a class="btn btn--ghost" href="https://github.com/rudra5090" target="_blank" rel="noopener">View on GitHub</a>
+          <a class="btn btn--ghost" href="https://github.com/rudra5090/AI-Based-Worker-Safety-Monitoring-Using-YOLO11" target="_blank" rel="noopener">View project repository</a>
           <a class="btn btn--ghost" href="index.html#work">Back to all work</a>
         </div>
       </div>
